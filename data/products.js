@@ -1,5 +1,6 @@
 import formatCurrency from "../scripts/utils/money.js";
 
+
 export function getProduct(productId) {
   const product = products.findLast(product => product.id === productId);
 
@@ -29,7 +30,7 @@ export class Product {
   }
 
   getPrice() {
-    return `$${formatCurrency(this.priceCents)}`;
+    return `$${formatCurrency(this.priceCents)}`
   }
 
   extraInfoHTML() {
@@ -37,15 +38,17 @@ export class Product {
   }
 }
 
-export class Clothing extends Product {
+//inheritance
+export class Clothing extends Product{
   sizeChartLink;
 
   constructor(productDetails) {
-    super(productDetails);
+    super(productDetails); //calls the constructor of the parent class
     this.sizeChartLink = productDetails.sizeChartLink;
   }
 
   extraInfoHTML() {
+
     if (this.id === "83d4ca15-0f35-48f5-b7a3-1ea210004f2e") {
       return `
       <div class="variation-name">Color</div>
@@ -56,12 +59,14 @@ export class Clothing extends Product {
       </div>
     `;
     } else {
+
       return `
       <a href="${this.sizeChartLink}" target="_blank">
         Size chart
       </a>
     `;
     }
+
   }
 }
 
@@ -72,7 +77,7 @@ export class Appliance extends Product {
   constructor(productDetails) {
     super(productDetails);
     this.instructionsLink = productDetails.instructionsLink;
-    this.warrantyLink = productDetails.warrantyLink;
+    this.warrantyLink = productDetails.warrantyLink
   }
 
   extraInfoHTML() {
@@ -90,26 +95,24 @@ export class Appliance extends Product {
 export let products = [];
 
 export function loadProductsFetch() {
-  const promise = fetch('https://supersimplebackend.dev/products')
-    .then((response) => {
-      return response.json();
-    })
-    .then((productsData) => {
-      products = productsData.map((productDetails) => {
-        if (productDetails.type === 'clothing') {
-          return new Clothing(productDetails);
-        } else if (productDetails.type === 'appliance') {
-          return new Appliance(productDetails);
-        }
-        return new Product(productDetails);
-      });
-
-      console.log('load products');
-    })
-    .catch((error) => {
-      console.log(error);
-      console.log('unexpected error. Please try again later.');
+  //fetch uses promise and returns a promise
+  const promise = fetch(
+    'https://supersimplebackend.dev/products'
+  ).then((response) => {
+    return response.json()
+  }).then((producstData) => {
+    products = producstData.map((productDetails) => {
+      if(productDetails.type === 'clothing') {
+        return new Clothing(productDetails);
+      } else if (productDetails.type === 'appliance') {
+        return new Appliance(productDetails);
+      } 
+      return new Product(productDetails);
     });
-
+    console.log('load products'); 
+  }).catch((error) => { //catching errors
+    console.log(error);
+    console.log('unexpected error. Please try again later.');
+  });
   return promise;
 }
