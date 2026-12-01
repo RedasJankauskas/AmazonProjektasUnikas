@@ -29,8 +29,8 @@ function measure(root, filename) {
   const findings = linter.verify(source, { languageOptions, rules: js.configs.recommended.rules });
   if (findings.some(m => m.fatal)) throw Error('Failo nepavyko išanalizuoti: ' + filename);
   for (const m of findings) console.log(filename, m.line, m.ruleId, m.message);
-  return { failas: filename, ciklomatinis: cyclomatic, kognityvinis: cognitive,
-    MI: mod.maintainability, fanOut: imports.size, ESLint: findings.length };
+  return { failas: filename, ciklomatinis: "-", kognityvinis: " - ",
+    MI: mod.maintainability, fanOut: imports.size };
 }
 
 const roots = process.argv.slice(2);
