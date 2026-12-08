@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>lt.psk</groupId>
+    <artifactId>amazon-project</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <sonar.projectKey>Projektu-kokybe-2nd</sonar.projectKey>
+        <sonar.projectName>Projektu kokybe 2nd</sonar.projectName>
+        <sonar.host.url>http://localhost:9000</sonar.host.url>
+        <sonar.sources>.</sonar.sources>
+        <sonar.tests>tests</sonar.tests>
+        <sonar.exclusions>tests/**,**/node_modules/**,target/**</sonar.exclusions>
+    </properties>
+</project>

@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@eslint/js": "9.39.1",
+    "eslint": "9.39.1",
+    "eslint-plugin-sonarjs": "3.0.5",
+    "globals": "14.0.0",
+    "istanbul-lib-coverage": "3.2.2",
+    "istanbul-lib-instrument": "6.0.3",
+    "playwright": "1.55.1",
+    "typescript": "5.9.3",
+    "typhonjs-escomplex": "0.1.0"
+  }
+}

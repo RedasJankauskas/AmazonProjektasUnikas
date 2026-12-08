@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8">
+<div class="js-products-grid"></div><div class="js-orders-grid"></div>
+<script type="importmap">
+{"imports":{
+  "../../data/products.js":"./doubles.js",
+  "../../data/orders.js":"./doubles.js",
+  "../../data/cart.js":"./doubles.js",
+  "../../scripts/amazon/cartQuantity.js":"./quantity.js",
+  "../../scripts/amazon/productSearch.js":"./ready.js",
+  "https://unpkg.com/dayjs@1.11.10/esm/index.js":"./date.js"
+}}
+</script>
+<script type="module">
+const params = new URLSearchParams(location.search);
+window.ready = new Promise((resolve, reject) => {
+  window.pageReady = resolve;
+  window.addEventListener('unhandledrejection', event => reject(event.reason));
+  const module = params.get('page') === 'orders' ? '../../scripts/orders.js' : '../../scripts/amazon.js';
+  import(module).catch(reject);
+});
+</script>
